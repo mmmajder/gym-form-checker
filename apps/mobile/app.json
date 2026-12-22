@@ -1,0 +1,84 @@
+{
+  "expo": {
+    "name": "AI Strength Coach",
+    "slug": "ai-strength-coach",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "scheme": "aistrengthcoach",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0F14",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "dev.asc.prototype",
+      "infoPlist": {
+        "NSCameraUsageDescription": "AI Strength Coach uses the rear camera to estimate body landmarks on your device during a set. Video is only saved if you explicitly enable recording.",
+        "NSMicrophoneUsageDescription": "AI Strength Coach uses the microphone only when you turn on optional voice commands or record a voice note. Audio stays on device unless you enable online speech.",
+        "NSSpeechRecognitionUsageDescription": "AI Strength Coach uses speech recognition for optional voice commands and push-to-talk during rest.",
+        "NSLocalNetworkUsageDescription": "AI Strength Coach connects to your own computer running the optional local backend when you pair it and opt in to sync or online coaching.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "dev.asc.prototype",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0F14",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.WAKE_LOCK"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0F14",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 96
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.4",
+            "useFrameworks": "static"
+          },
+          "android": {
+            "minSdkVersion": 31,
+            "compileSdkVersion": 37,
+            "targetSdkVersion": 36,
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "AI Strength Coach uses the microphone only when you enable optional voice commands or record a voice note."
+        }
+      ],
+      "expo-video",
+      "expo-secure-store"
+    ],
+    "experiments": {}
+  }
+}
