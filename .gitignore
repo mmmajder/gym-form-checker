@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+coverage/
+
+# Expo / React Native
+.expo/
+.expo-shared/
+apps/mobile/ios/
+apps/mobile/android/
+apps/mobile/expo-env.d.ts
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Native build intermediates
+.gradle/
+apps/mobile/modules/**/android/build/
+apps/mobile/modules/**/ios/build/
+apps/mobile/modules/**/ios/Pods/
+apps/mobile/modules/**/*.xcworkspace
+apps/mobile/modules/**/DerivedData/
+Pods/
+DerivedData/
+local.properties
+.kotlin/
+
+# Local databases / media / user data
+apps/api/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+
+# Secrets / local env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Model assets are fetched by scripts/setup-models.mjs (hash pinned in manifest)
+assets/models/*.task
+apps/mobile/assets/models/*.task
+
+# OS / editor
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Test artifacts
+test-results/
+playwright-report/

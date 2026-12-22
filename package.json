@@ -1,0 +1,31 @@
+{
+  "name": "ai-strength-coach",
+  "version": "0.1.0",
+  "private": true,
+  "description": "On-device AI strength coach prototype (squat, bench, deadlift) — Expo dev build + native MediaPipe pose estimation",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=22 <26"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @asc/api dev",
+    "dev:mobile": "pnpm --filter @asc/mobile start",
+    "ios": "pnpm --filter @asc/mobile ios",
+    "android": "pnpm --filter @asc/mobile android",
+    "setup:models": "node scripts/setup-models.mjs",
+    "verify:models": "node scripts/verify-models.mjs",
+    "generate:fixtures": "pnpm --filter @asc/test-fixtures generate",
+    "lint": "pnpm -r --parallel lint",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r --parallel test",
+    "test:integration": "pnpm --filter @asc/api test:integration",
+    "test:domain": "pnpm --filter @asc/domain test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,yaml,yml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,md,yaml,yml}\"",
+    "doctor": "pnpm --filter @asc/mobile exec expo-doctor"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}

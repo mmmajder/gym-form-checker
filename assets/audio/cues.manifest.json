@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "notice": "No third-party recorded audio is bundled. The app synthesizes these cues with on-device text-to-speech (expo-speech, device voice) by default. An optional local-only cue bank can be generated on macOS with scripts/generate-cues.sh using the system 'say' voice plus afconvert; those generated files are NOT committed and carry whatever licence applies to the local system voice (do not redistribute). A licensed human-recorded bank can replace them by adding files named <cueId>.wav here and setting source='bundled' for that cue.",
+  "defaultSource": "device-tts",
+  "optionalBundledDir": "apps/mobile/assets/audio/cues",
+  "cues": [
+    { "cueId": "cue_set_started", "text": "Set started.", "priority": "COUNT", "maxDurationMs": 1500 },
+    { "cueId": "cue_rep_count_1", "text": "One.", "priority": "COUNT", "maxDurationMs": 800 },
+    { "cueId": "cue_rep_count_2", "text": "Two.", "priority": "COUNT", "maxDurationMs": 800 },
+    { "cueId": "cue_rep_count_3", "text": "Three.", "priority": "COUNT", "maxDurationMs": 800 },
+    { "cueId": "cue_rep_count_generic", "text": "Rep counted.", "priority": "COUNT", "maxDurationMs": 1000 },
+    { "cueId": "cue_target_reached", "text": "Target reached. End the set when you are ready.", "priority": "COUNT", "maxDurationMs": 1800 },
+    { "cueId": "cue_rep_partial", "text": "Partial movement. Not counted as a full rep.", "priority": "COUNT", "maxDurationMs": 2000 },
+    { "cueId": "cue_rep_shorter", "text": "That rep moved through less range than the earlier reps.", "priority": "COACHING", "maxDurationMs": 2000 },
+    { "cueId": "cue_rep_slower", "text": "That rep took longer than the earlier reps.", "priority": "COACHING", "maxDurationMs": 2000 },
+    { "cueId": "cue_tracking_limited", "text": "Tracking is limited. Counting is paused.", "priority": "TRACKING", "maxDurationMs": 2000 },
+    { "cueId": "cue_tracking_lost", "text": "Tracking lost. Counting paused.", "priority": "TRACKING", "maxDurationMs": 2000 },
+    { "cueId": "cue_tracking_good", "text": "Tracking good.", "priority": "TRACKING", "maxDurationMs": 1500 },
+    { "cueId": "cue_set_end_proposed", "text": "You have been resting for a while. End the set when ready.", "priority": "TRACKING", "maxDurationMs": 2000 },
+    { "cueId": "cue_rest_timer_done", "text": "Rest is up. Start when you feel ready.", "priority": "REST", "maxDurationMs": 2000 },
+    { "cueId": "cue_muted", "text": "Coach muted.", "priority": "STOP_MUTE", "maxDurationMs": 1200 }
+  ]
+}
