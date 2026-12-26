@@ -50,7 +50,7 @@ export function buildPoseProvider(profile: AppProfile | null): { pose: PoseProvi
   const selection = selectPoseProvider({
     requested: APP_ENV.poseProvider,
     isDev: typeof __DEV__ !== 'undefined' ? __DEV__ : false,
-    nativeAvailable: isNativePoseAvailable(),
+    nativeAvailable: Platform.OS === 'web' ? !!navigator.mediaDevices?.getUserMedia : isNativePoseAvailable(),
   });
   if (selection.kind === 'fixture') {
     return { pose: createFixturePoseProvider(), poseReason: selection.reason };
@@ -73,8 +73,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         await initDatabase();
-        ensureMediaDirs();
-        cleanupTempRecordings();
+        if (Platform.OS !== 'web') {
+          ensureMediaDirs();
+          cleanupTempRecordings();
+        }
         const [p, t] = await Promise.all([getProfile(), getPairingToken()]);
         if (!mounted) return;
         setProfile(p);

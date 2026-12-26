@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Platform, Text, TextInput, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import { parseVoiceCommand, describeVoiceCommand } from '@asc/domain';
@@ -75,7 +75,7 @@ export default function LiveScreen() {
     [controller],
   );
 
-  const shouldRecord = Boolean(app.profile?.videoRetention) && app.pose.kind === 'real';
+  const shouldRecord = Platform.OS !== 'web' && Boolean(app.profile?.videoRetention) && app.pose.kind === 'real';
 
   useEffect(() => {
     if (!live || live.engineState !== 'ACTIVE' || !shouldRecord || recordingStartedRef.current) return;

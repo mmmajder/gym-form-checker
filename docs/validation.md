@@ -2,7 +2,7 @@
 
 Date: 2026-12-22 (environment: macOS arm64, Node v25.9.0, pnpm 10.34.5, JDK 17, Android SDK platforms 36 + 37.0, no Xcode/full SDK, no simulator, no physical device).
 
-This report separates **what was actually executed** from **what was not run**. No real-device or labeled-corpus results exist yet, and no accuracy/safety claims are made.
+This report separates **what was actually executed** from **what was not run**. A subsequent [desktop benchmark](video-benchmark.md) measured set counts on 30 labeled videos. Device and event-level validation remain pending.
 
 ## 1. Automated checks actually run
 
@@ -51,8 +51,8 @@ This report separates **what was actually executed** from **what was not run**. 
 |---|---|---|
 | Real pose landmarks on iOS | **NOT RUN** | Xcode build + physical iOS device; calibrate, arm, live set, file import, recording. |
 | Real pose landmarks on Android device | **NOT RUN** | Install APK on physical device/emulator; camera permission flow, live inference FPS/thermal, recording coexistence. |
-| Real clip analysis for squat/bench/deadlift | **NOT RUN** | Consented clips with known rep counts; both live and file paths through the same engine. |
-| Pose/rep accuracy | **NO EVIDENCE** | Labeled corpus (PRD §13.2: ≥20 clips/lift across ≥5 lifters; hold out ≥5/lift; ≥5 challenging clips/lift), annotated events, per-lift/mode/device precision/recall and latency. |
+| Real clip analysis for squat/bench/deadlift | **Desktop pilot complete** | [30 sets with reference counts](video-benchmark.md). Live and native file paths still need device testing. |
+| Pose/rep accuracy | **Set counts only** | Labeled corpus (PRD §13.2: ≥20 clips/lift across ≥5 lifters; hold out ≥5/lift; ≥5 challenging clips/lift), annotated events, per-lift/mode/device precision/recall and latency. |
 | Form observations validity | **NO EVIDENCE / EXPERIMENTAL** | Qualified coach review and inter-rater agreement; until then observations are experimental rule outputs, not validated coaching. |
 | On-device speech cues & voice commands | **NOT RUN** | Device TTS audio, mute/cooldown timing, microphone permission, Bluetooth routing, dictation, optional external STT. |
 | LAN sync and media upload from phone | **NOT RUN** | Real phone → computer server over LAN; token pairing, opt-in/opt-out, retry idempotency, separate video consent, remote delete status. |
